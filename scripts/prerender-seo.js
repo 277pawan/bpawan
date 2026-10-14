@@ -154,6 +154,24 @@ function main() {
     const description = article.description || article.title;
     const keywords = (article.keywords || article.tags || []).join(", ");
     const title = `${article.title} | Pawan Bisht`;
+    // Internal linking: only link to slugs that actually exist.
+    const related = (article.relatedSlugs || [])
+      .map((slug) => articles.find((a) => a.slug === slug))
+      .filter(Boolean);
+    const relatedHtml = related.length
+      ? `
+      <nav aria-label="Related articles">
+        <h2>Related reading</h2>
+        <ul>
+          ${related
+            .map(
+              (r) =>
+                `<li><a href="${articlePath(r.slug)}">${escapeHtml(r.title)}</a></li>`
+            )
+            .join("\n          ")}
+        </ul>
+      </nav>`
+      : "";
     const page = renderPage(template, {
       title,
       description,
@@ -192,9 +210,14 @@ function main() {
         <p><a href="/engineering">Engineering concepts</a></p>
         <h1>${escapeHtml(article.title)}</h1>
         <p>${escapeHtml(description)}</p>
-        <p>${escapeHtml(article.author || "Pawan Bisht")}</p>
+        <p>By ${escapeHtml(article.author || "Pawan Bisht")}</p>
         ${blocksToHtml(article.blocks)}
       </article>
+      ${relatedHtml}
+      <footer>
+        <p>More engineering writing by Pawan Bisht (<a href="https://github.com/277pawan" rel="me noopener" target="_blank">277pawan</a>):
+        <a href="/engineering">all articles</a>.</p>
+      </footer>
     </main>`,
     });
     writeRoute(path.join("engineering", article.slug), page);
@@ -239,13 +262,32 @@ function main() {
 
   const homeBody = `<main>
       <h1>Pawan Bisht (277pawan)</h1>
-      <p>Official website of Pawan Bisht — also known as 277pawan and two77pawan — at two77pawan.onrender.com. Full stack developer. Open source: React-Form-Toaster and Revenant.</p>
+      <p>Pawan Bisht (also known as 277pawan and two77pawan) is a full stack developer and open-source maintainer. He builds backend services, data models and interfaces that stay reliable under real load, and is the author of React-Form-Toaster and Revenant.</p>
       <nav>
-        <a href="/">Home</a>
-        <a href="/engineering">Engineering concepts</a>
-        <a href="/projects/react-form-toaster">React-Form-Toaster</a>
-        <a href="/projects/revenant">Revenant</a>
+        <a href="/#about">About</a>
+        <a href="/#stack">Tech stack</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#writing">Writing</a>
+        <a href="/#contact">Contact</a>
       </nav>
+
+      <h2>Tech stack</h2>
+      <p>React, Angular, TypeScript, Tailwind CSS, Node.js, Fastify, Express, REST APIs, Go, PostgreSQL, SQL, MongoDB, schema design, Redis, caching, CAP theorem, load balancing, rate limiting, observability, Git, GitHub Actions, Docker, AWS RDS, NeoVim and Linux.</p>
+
+      <h2>Experience</h2>
+      <ul>
+        <li><strong>TechBridge</strong> — Senior Associate Software Engineer, January 2026 to present. Backend services and system design with Node.js, Fastify, PostgreSQL and MongoDB.</li>
+        <li><strong>Predigle</strong> — Software Engineer, June 2025 to January 2026. Angular micro-frontends and Node.js backend services.</li>
+        <li><strong>Rubico IT</strong> — Associate Software Engineer, February 2024 to June 2025. Frontend and backend delivery across client projects.</li>
+      </ul>
+
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="/projects/react-form-toaster">React-Form-Toaster</a> — schema-driven forms for React, published on npm.</li>
+        <li><a href="/projects/revenant">Revenant</a> — a Go CLI that restores PostgreSQL backups and proves the data actually recovered.</li>
+      </ul>
+
       <h2>Engineering articles</h2>
       <ul>
         ${articles
