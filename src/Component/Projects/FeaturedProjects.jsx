@@ -26,8 +26,7 @@ const flagship = [
     tagline: "Prove backups actually recover",
     description:
       "PostgreSQL checks from yaml, AWS RDS restore sandboxes, audit reports, and a GitHub Action.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+    image: "/portfolio-revenant-cover.png",
     glow: "from-emerald-500/20 via-cyan-500/10 to-transparent",
     icon: "🛡",
     highlights: ["RDS", "Reports", "yaml"],
@@ -57,7 +56,7 @@ export default function FeaturedProjects() {
             <div className="relative h-full flex flex-col rounded-3xl border border-white/10 bg-[#0c0c0c] overflow-hidden">
               <Link
                 to={`/projects/${project.slug}`}
-                className="relative h-40 overflow-hidden block"
+                className="relative block aspect-[2.18/1] overflow-hidden"
               >
                 <img
                   src={project.image}

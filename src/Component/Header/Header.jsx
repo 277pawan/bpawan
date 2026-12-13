@@ -2,7 +2,6 @@ import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { SparklesCore } from "./Sparkles";
 import { BackgroundBeams } from "../Helper.jsx";
-import { Link } from "react-router-dom";
 import { TerminalCodeCard } from "../../lib/TerminalCard";
 
 function Header() {
@@ -10,10 +9,10 @@ function Header() {
   const intervalRef = useRef(null);
 
   const arrayOfValues = [
-    "Performance.",
-    "Scalability.",
-    "Backend Architect",
-    "Tech Explorer",
+    "Reliable APIs.",
+    "Real-time products.",
+    "Open-source tools.",
+    "Thoughtful UX.",
   ];
 
   const scrollToSection = (id) => {
@@ -92,9 +91,14 @@ function Header() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <h1 className="text-5xl md:text-3xl lg:text-5xl font-medium leading-relaxed tracking-wide font-black text-white drop-shadow-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-4 py-2 text-xs sm:text-sm text-emerald-200 mb-4">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              Senior Associate Software Engineer
+              <span className="text-emerald-400/50">·</span> TechBridge
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight text-white drop-shadow-2xl">
               I'm{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-gray-500">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-[#a78bfa]">
                 Pawan Bisht
               </span>
             </h1>
@@ -108,10 +112,10 @@ function Header() {
           >
             Full stack developer & open-source maintainer — creator of{" "}
             <strong className="text-gray-200 font-medium">React-Form-Toaster</strong>{" "}
-            and{" "}
-            <strong className="text-gray-200 font-medium">Revenant</strong>.
-            I ship schema-driven UX and backup verification tooling teams can
-            trust. Online as <strong className="text-gray-200 font-medium">277pawan</strong>.
+            and <strong className="text-gray-200 font-medium">Revenant</strong>.
+            At TechBridge, I build government-sector UI and backend modules,
+            including real-time Firebase experiences. I care about dependable
+            systems, useful developer tools, and polished product experiences.
           </motion.p>
 
           {/* Typewriter Badge */}
@@ -149,15 +153,22 @@ function Header() {
                 View projects
               </span>
             </motion.button>
-            <Link to="/engineering">
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-block px-8 py-3 border border-white/20 text-white font-semibold rounded-full hover:border-[#7843e9] hover:text-[#c4b5fd] transition-colors"
-              >
-                Engineering blog
-              </motion.span>
-            </Link>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => scrollToSection("contact")}
+              className="px-8 py-3 border border-white/20 text-white font-semibold rounded-full hover:border-[#7843e9] hover:text-[#c4b5fd] transition-colors"
+            >
+              Get in touch
+            </motion.button>
+            <a
+              href="/PawanBishtresume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-3 text-gray-400 hover:text-white transition-colors text-sm"
+            >
+              Resume ↗
+            </a>
           </motion.div>
         </div>
 

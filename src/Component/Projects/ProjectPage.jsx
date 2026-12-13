@@ -85,7 +85,7 @@ export default function ProjectPage() {
           {project.coverImage && (
             <img
               src={project.coverImage}
-              alt=""
+              alt="Revenant Cloud sign-in page and backup recovery workflow"
               className="mt-10 w-full rounded-2xl border border-white/10 max-h-[420px] object-cover"
             />
           )}

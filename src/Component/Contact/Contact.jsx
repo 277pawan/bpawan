@@ -85,8 +85,8 @@ function Contact() {
             Let&apos;s build something
           </h2>
           <p className="mt-4 text-gray-400 max-w-xl mx-auto text-lg">
-            Open to full-time roles, freelance, and open-source collabs. Send a
-            message or reach out directly.
+            Currently building at TechBridge. Reach out about full-stack
+            products, open-source collaboration, or just to connect.
           </p>
         </header>
 
@@ -105,7 +105,7 @@ function Contact() {
               <p className="text-sm text-[#a78bfa]">Full Stack · Open Source</p>
               <span className="mt-3 inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Open to opportunities
+                At TechBridge
               </span>
             </div>
 

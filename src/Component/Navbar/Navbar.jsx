@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import beast from "../../Assets/beast.png";
 import { scrollToHomeSection } from "../../lib/scrollToSection";
 
 function Navbar() {
@@ -75,15 +74,7 @@ function Navbar() {
       >
         <div className="w-full mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3 group">
-            <Link to="/" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
-              <div className="relative">
-                <div className="absolute inset-0 bg-[#7843e9] rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity" />
-                <img
-                  className="h-10 w-10 relative rounded-full ring-2 ring-[#7843e9]/50"
-                  src={beast}
-                  alt="Pawan Bisht"
-                />
-              </div>
+            <Link to="/" className="flex items-center" onClick={() => setIsOpen(false)}>
               <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
                 Pawan Bisht
               </span>

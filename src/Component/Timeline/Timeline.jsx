@@ -38,7 +38,10 @@ const Timeline = ({ data }) => {
       ref={containerRef}
     >
       <div className="max-w-7xl w-full mx-auto py-12 md:pt-8 md:pb-0 px-4 md:px-8 lg:px-10 flex flex-col justify-center items-center">
-        <h2 className="text-lg md:text-4xl mb-4 text-center text-white dark:text-white max-w-full uppercase tracking-[0.5rem] font-bold">
+        <p className="text-[#7843e9] text-xs uppercase tracking-[0.35em] mb-2">
+          Career
+        </p>
+        <h2 className="text-lg md:text-4xl mb-4 text-center text-white dark:text-white max-w-full uppercase tracking-[0.35rem] font-display font-bold">
           Experience
         </h2>
         <hr
@@ -49,12 +52,9 @@ const Timeline = ({ data }) => {
             borderRadius: "10px",
           }}
         ></hr>
-        <p
-          className=" text-center text-white text-sm md:text-xl mt-2 max-w-full"
-          style={{ fontFamily: "itim" }}
-        >
-          I&apos;ve been working on Rubico for the past 1.5 years. Here&apos;s a
-          timeline of my journey.
+        <p className="text-center text-gray-400 text-sm md:text-lg mt-4 max-w-2xl leading-relaxed">
+          From building production systems to shipping real-time features,
+          here&apos;s a snapshot of my engineering journey.
         </p>
       </div>
 

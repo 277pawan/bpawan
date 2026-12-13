@@ -103,7 +103,7 @@ function Footer({ showProjectLinks = true }) {
               </a>
             ))}
             <a
-              href="/PawanBishtResume.pdf"
+              href="/PawanBishtresume.pdf"
               download
               aria-label="Download resume"
               className="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-white/5 text-xs font-bold hover:border-[#7843e9]/50"

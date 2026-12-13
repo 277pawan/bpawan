@@ -1,21 +1,50 @@
 import { useState, useEffect } from "react";
+import { allSkills } from "../content/skills";
 
 const coder = {
   name: "Pawan Bisht",
-  role: "Full Stack · Open Source",
+  role: "Senior Associate Software Engineer · TechBridge",
   location: "Dehradun, India",
-  skills: ["React", "TypeScript", "Go", "PostgreSQL", "npm libs"],
-  traits: ["Hard Worker", "Quick Learner", "Problem Solver"],
+  skills: allSkills,
+  featuredSkills: [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Go",
+    "Next.js",
+    "PostgreSQL",
+    "MongoDB",
+  ],
+  traits: ["Open-source maintainer", "API & UI builder", "Reliability focused"],
   stats: {
-    experience: "2+ yrs",
-    projects: "25+",
-    availability: "Open to work",
+    experience: "~3 yrs",
+    projects: "2 OSS",
+    availability: "At TechBridge",
   },
   contact: {
     github: "github.com/277pawan",
     linkedin: "linkedin.com/in/pawan-bisht-a943161b9",
   },
 };
+
+const skillCodeLines = [];
+
+for (let index = 0; index < coder.featuredSkills.length; index += 3) {
+  const skills = coder.featuredSkills.slice(index, index + 3);
+  const line = [["plain", "    "]];
+
+  skills.forEach((skill, skillIndex) => {
+    line.push(["string", `"${skill}"`]);
+    if (
+      skillIndex < skills.length - 1 ||
+      index + skills.length < coder.featuredSkills.length
+    ) {
+      line.push(["plain", ", "]);
+    }
+  });
+
+  skillCodeLines.push(line);
+}
 
 const codeLines = [
   [
@@ -30,31 +59,21 @@ const codeLines = [
     ["plain", ","],
   ],
   [
-    ["key", "  role"],
+    ["key", "  current"],
     ["plain", ": "],
-    ["string", `"${coder.role}"`],
+    ["string", `"TechBridge"`],
     ["plain", ","],
   ],
   [
     ["key", "  skills"],
     ["plain", ": ["],
-    ["string", '"React"'],
-    ["plain", ", "],
-    ["string", '"NextJS"'],
-    ["plain", ", "],
-    ["string", '"Nodejs"'],
-    ["plain", ", "],
-    ["string", '"Sql/Nosql"'],
-    ["plain", ", "],
-    ["string", '"Mongodb"'],
-    ["plain", ", "],
-    ["string", '"AI"'],
-    ["plain", "],"],
   ],
+  ...skillCodeLines,
+  [["plain", "  ],"]],
   [
-    ["key", "  hireable"],
+    ["key", "  focus"],
     ["plain", ": "],
-    ["boolean", "true"],
+    ["string", '"full-stack + reliability"'],
     ["plain", ","],
   ],
   [["plain", "};"]],
@@ -99,20 +118,6 @@ export function TerminalCodeCard() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;600;700&display=swap');
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-          background: #060a10;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          min-height: 100vh;
-          font-family: 'Syne', sans-serif;
-          padding: 21px;
-        }
-
         .card {
           width: 100%;
           max-width: 605px;
@@ -423,11 +428,12 @@ export function TerminalCodeCard() {
 
           {/* Skills */}
           <div className="skills-row">
-            {coder.skills.map((s) => (
+            {coder.featuredSkills.map((s) => (
               <span key={s} className="skill-tag">
                 {s}
               </span>
             ))}
+            <span className="skill-tag">+{coder.skills.length - coder.featuredSkills.length}</span>
           </div>
 
           {/* Traits + Connect */}

@@ -5,7 +5,7 @@
   "badge": "Open source · Go CLI · Apache-2.0",
   "description": "Connects to PostgreSQL (local or AWS RDS), runs validation checks from revenant.yaml, measures recovery time, writes reports, and tears down test sandboxes. Language-agnostic — your app can be Node, Python, Go, or anything.",
   "keywords": ["Revenant", "PostgreSQL backup", "restore verification", "AWS RDS", "SRE", "GitHub Action"],
-  "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+  "coverImage": "/portfolio-revenant-cover.png",
   "exploreUrl": "https://revenant-verify-933e4.web.app/",
   "exploreLabel": "Marketing website",
   "repoUrl": "https://github.com/277pawan/revenant-cli",

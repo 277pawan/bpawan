@@ -13,7 +13,7 @@ import SnowflakeCursor from "../../lib/SnowFlake.jsx";
 const HOME_SEO = {
   title: "Pawan Bisht (277pawan) | Full Stack Developer",
   description:
-    "Official website of Pawan Bisht — also known as 277pawan and two77pawan. Full stack developer: React-Form-Toaster, Revenant, and engineering notes. https://two77pawan.onrender.com",
+    "Portfolio of Pawan Bisht, Senior Associate Software Engineer at TechBridge. Full stack developer and open-source maintainer building React-Form-Toaster and Revenant.",
   keywords:
     "Pawan Bisht, 277pawan, two77pawan, Pawan Bisht portfolio, Pawan Bisht developer, two77pawan.onrender.com",
   path: "/",
