@@ -4,21 +4,22 @@ import { allSkills } from "../content/skills";
 const coder = {
   name: "Pawan Bisht",
   role: "Senior Associate Software Engineer · TechBridge",
-  location: "Dehradun, India",
+  location: "Gurugram, India",
   skills: allSkills,
   featuredSkills: [
     "TypeScript",
+    "JavaScript",
     "React",
+    "Next.js",
     "Node.js",
     "Go",
-    "Next.js",
     "PostgreSQL",
     "MongoDB",
   ],
   traits: ["Open-source maintainer", "API & UI builder", "Reliability focused"],
   stats: {
     experience: "~3 yrs",
-    projects: "2 OSS",
+    projects: "50+",
     availability: "At TechBridge",
   },
   contact: {
@@ -433,7 +434,9 @@ export function TerminalCodeCard() {
                 {s}
               </span>
             ))}
-            <span className="skill-tag">+{coder.skills.length - coder.featuredSkills.length}</span>
+            <span className="skill-tag">
+              +{coder.skills.length - coder.featuredSkills.length}
+            </span>
           </div>
 
           {/* Traits + Connect */}
